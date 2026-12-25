@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Shelfcheck · Retail follow-up simulator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#172238;font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--blue:#244fdd;--mute:#58667f;--border:#dde3ee;--green:#047050}header{background:#fff;border-bottom:1px solid var(--border)}header>div,main,footer{width:min(1130px,92%);margin:auto}.between,.brand,.tag,.badge,.action,.even{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.brand{font-weight:780;letter-spacing:-1px;font-size:23px}.brand svg{width:33px;height:33px}header>div{height:72px}.tag{color:var(--mute);font-size:14px}.tag:before{content:'';height:16px;width:1px;background:var(--border);margin:0 9px}.small,small{font-size:14px;color:var(--mute)}.mono{font:13px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.04em}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,3.5vw,46px);letter-spacing:-.047em;line-height:1.14}h2{font-size:20px;letter-spacing:-.035em}h3{font-size:16px;letter-spacing:-.02em}.intro{padding:37px 0 26px}.intro p{margin-top:8px;color:var(--mute);font-size:17px}.grid{display:grid;grid-template-columns:1.16fr 1fr;gap:20px;align-items:stretch}.panel{background:white;border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0px 2px 3px #1a408005}.pad{padding:24px 26px}.item{background:#eff2ff;display:flex;gap:24px;align-items:center;padding:20px 27px}.box{width:106px;flex-shrink:0;display:block;filter:drop-shadow(0 5px 5px #1a31981b)}.item h2{font-size:24px;line-height:1.13;margin:7px 0}.item .mono,.kicker{color:#405daf}.item .small{color:#4c5980}.kicker{font-weight:700;text-transform:uppercase;letter-spacing:.09em;font-size:12px}.chart{display:flex;gap:5px;height:83px;margin:15px 0 7px;align-items:end;background:repeating-linear-gradient(#e8ebf2 0 1px,transparent 1px 27px);border-bottom:1px solid #dce1eb}.bar{border-radius:4px 4px 0 0;background:#8fa9ff;flex:1;min-height:4px;position:relative}.zero{background:#e4a44b}.bar.new{background:#04976e}.bar span{position:absolute;bottom:100%;width:100%;font:12px monospace;text-align:center;color:var(--green)}.chartinfo{font-size:13px;color:#62708a}.decision{border-top:1px solid var(--border);margin-top:20px;padding-top:18px}.decision h2{font-size:clamp(24px,2.5vw,32px);line-height:1.15;letter-spacing:-.043em;margin:10px 0 7px}.decision p{color:#48566e;line-height:1.5}.badge{background:#fff1d6;color:#814805;display:inline-flex;padding:5px 11px;border-radius:9px;font-weight:650;font-size:14px}.badge.safe{color:#006a4e;background:#d9f6ec}.badge.wait{color:#1e49b7;background:#e6edff}.badge:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}button,select{font:inherit;cursor:pointer}button{color:inherit;background:white;border:1px solid #d3daea;font-weight:620;padding:10px 15px;border-radius:10px;transition:background .12s,color .12s}button:hover{background:#f2f5ff;border-color:#a4b6ee}button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visible{outline:3px solid #829bfa;outline-offset:3px}.reset{padding:8px 13px;font-size:14px;display:inline-flex;align-items:center;gap:7px}.action{justify-content:flex-start;gap:14px;width:100%;text-align:left;margin-top:10px;padding:12px 15px}.action small{display:block;font-weight:400;margin-top:1px;font-size:14px}.action .icon{width:29px;height:29px;flex-shrink:0;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}.main{background:var(--blue);border-color:var(--blue);color:white}.main:hover{background:#153ec6}.main small{color:#e5efff}.attempts{font-size:14px;border-left:3px solid #aabfef;padding-left:12px;margin-top:17px;color:#455575}.next{margin-top:5px;margin-bottom:16px}.log{margin-top:20px}.log .between{padding-bottom:14px}.line{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.5fr) 98px;align-items:center;gap:14px;padding:13px 0;border-top:1px solid #e5e9f2;font-size:14px}.line strong{font-size:15px}.line .mono{font-size:12px}.line b{text-align:right;color:var(--green);font-size:13px}.line .held{color:#8b5105}.model{font-size:15px;color:#435474;margin:20px 2px;line-height:1.56}.model p{max-width:890px;margin:12px 0}summary{cursor:pointer;font-weight:630;color:#25395c}footer{padding:14px 0 30px;border-top:1px solid var(--border);color:var(--mute);font-size:14px}#age{color:#72501b}#date{white-space:nowrap}#age.green{color:var(--green)}.muted{color:var(--mute)}.action strong{font-size:16px}#loglist{max-height:325px;overflow:auto}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.item{padding:17px 20px;gap:16px}.item h2{font-size:21px}.box{width:84px}.pad{padding:20px}.line{grid-template-columns:90px auto 82px;gap:5px 9px}.line span:nth-child(3){grid-row:2;grid-column:2/-1}.line b{grid-row:1;grid-column:3}.tag{display:none}header>div{height:60px}.intro{padding:24px 0 18px}.intro p{font-size:16px}.action{padding:11px}footer.between{flex-wrap:wrap}}@media(max-width:480px){.brand{font-size:21px}.item{gap:10px;padding:14px}.pad{padding:17px}.item h2{font-size:20px}.item .mono{font-size:12px}.box{width:68px}.chart{height:64px;gap:3px}.decision h2{font-size:25px}.intro p{font-size:15px}.log .between{flex-wrap:wrap}.line{grid-template-columns:1fr auto}.line span:nth-child(3){grid-column:1/-1;grid-row:3}.line b{grid-row:1;grid-column:2}.line strong{grid-column:1/-1}.small{font-size:14px}.action .icon{width:24px}.action{gap:12px}.grid{gap:14px}.log{margin-top:14px}.chartinfo{font-size:12px}.between{gap:6px}}
+</style></head>
+<body>
+<header><div class="between"><div class="even"><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#244fdd"/><path d="M8 25h20M10 20v-8m6 8V9m6 11v-7m5 7v-6" stroke="white" fill="none" stroke-width="2.7" stroke-linecap="round"/></svg>Shelfcheck</div><span class="tag">Retail operations</span></div><button id="reset" class="reset"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9a7 7 0 1 1 2 6M3 3v6h6"/></svg>Reset demo</button></div></header>
+<main>
+<div class="intro"><h1>Should we call the store?</h1><p>A follow-up is due in 20 minutes. See how incoming evidence changes the decision.</p></div>
+<div class="grid">
+<section class="panel">
+<div class="item">
+<svg class="box" viewBox="0 0 104 125" aria-label="Illustration of a jar of Sol tomato sauce" role="img">
+<defs><linearGradient id="glass"><stop stop-color="#a52b11"/><stop offset=".16" stop-color="#eb4621"/><stop offset=".5" stop-color="#e1431e"/><stop offset="1" stop-color="#a12815"/></linearGradient><linearGradient id="lid"><stop stop-color="#182d79"/><stop offset=".32" stop-color="#345ae3"/><stop offset="1" stop-color="#102472"/></linearGradient></defs>
+<ellipse cx="52" cy="116" rx="42" ry="5" fill="#1d3284" opacity=".13"/><path d="M22 16h60v9q0 3 5 6 6 5 6 14v60q0 11-11 11H22q-11 0-11-11V45q0-9 6-14 5-3 5-6Z" fill="url(#glass)"/><rect x="17" y="7" width="70" height="17" rx="5" fill="url(#lid)"/><path d="M20 11h64" stroke="#a0b7ff" stroke-width="2" opacity=".65"/><rect x="11" y="43" width="82" height="57" fill="#ffedbd"/><path d="M11 45h82M11 98h82" stroke="#f0b21a" stroke-width="2"/><circle cx="52" cy="72" r="21" fill="#ffc439"/><text x="50" y="80" text-anchor="middle" fill="#18338b" font-family="Georgia,serif" font-weight="bold" font-style="italic" font-size="35">Sol</text><path d="M19 39v64" stroke="#fff" stroke-width="5" opacity=".28" stroke-linecap="round"/>
+</svg>
+<div><div class="mono">BAY MARKET · STORE 018</div><h2>Sol tomato sauce</h2><div class="small">12 oz jar &nbsp;·&nbsp; SKU 2048</div><div class="small" style="margin-top:5px">Brooklyn, NY &nbsp;·&nbsp; Aisle 4</div></div>
+</div>
+<div class="pad"><div class="between"><h3>Units sold</h3><span class="small" id="age"></span></div><div id="bars" class="chart" role="img"></div><div class="between chartinfo"><span>3 weeks ago</span><span>Today</span></div>
+<div class="decision" role="status"><div class="between"><span id="state" class="badge"></span><span class="mono muted" id="date">FRI · 09:40</span></div><h2 id="title"></h2><p id="why"></p></div></div>
+</section>
+<section class="panel pad"><h2>Simulate an incoming event</h2><p class="small next">Try the sale first, then replay the old alert.</p>
+<button class="action main" data-evt="sale"><svg class="icon" viewBox="0 0 24 24"><path d="M3 7V4h4m10 0h4v3m0 10v3h-4M7 20H3v-3M6 9v6m4-6v6m2-6v6m3-6v6m3-6v6"/></svg><div>Record a sale<small>One unit scanned at 09:38 today</small></div></button>
+<button class="action" data-evt="late"><svg class="icon" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 7M3 5v6h6m3-4v5l3 2"/></svg><div>Replay old alert<small>Yesterday’s stockout arrives late</small></div></button>
+<button class="action" data-evt="photo"><svg class="icon" viewBox="0 0 24 24"><path d="M2 8h5l2-3h6l2 3h5v12H2Z"/><circle cx="12" cy="14" r="4"/></svg><div>Confirm a shelf photo<small>Store verifies a restock at 09:39</small></div></button>
+<button class="action" data-evt="empty"><svg class="icon" viewBox="0 0 24 24"><path d="M3 20V4h18v16ZM3 12h18M7 8h3m4 8h3"/></svg><div>Report a new stockout<small>Manager finds an empty shelf at 09:40</small></div></button>
+<div id="notice" class="attempts" aria-live="polite">Every event can be replayed. The same scan counts once, even if the feed delivers it twice.</div>
+</section></div>
+<section class="panel pad log"><div class="between"><h2>Decision history</h2><span class="small" id="count"></span></div><div id="loglist"></div></section>
+<details class="model"><summary>How the follow-up rule works</summary><p>This example tracks one store and SKU. A long gap in sales raised an alert, then a manager promised a restock. The system keeps one follow-up scheduled for Friday at 10:00. A later stockout report keeps that call in place.</p><p>Each event has a stable ID and an observation time. Repeated IDs have no effect. The newest observation sets the decision even when reports arrive out of order. A sale pauses the call for review. Only a verified shelf photo closes this case. A newer empty-shelf report can reopen it.</p><p>The simulated clock is fixed at 09:40 on Friday. The point-of-sale chart counts units independently of later shelf conditions. No messages or calls are sent.</p></details>
+</main><footer class="between"><span>Independent prototype by <b>Saiesh Prabhu</b></span><span>Synthetic store data · Runs locally</span></footer>
+<script>
+const events = {
+  gap:{id:"gap-08",clock:"Tue 09:20",t:0,label:"Scan gap flagged",note:"Eight full days without a sale."},
+  promise:{id:"note-12",clock:"Tue 09:42",t:22,label:"Manager replied",note:"“We’ll reorder. Check back Friday.”"},
+  late:{id:"inv-45",clock:"Thu 16:15",t:3295,label:"Old stockout alert",note:"Yesterday’s count was zero."},
+  sale:{id:"pos-64",clock:"Fri 09:38",t:4338,label:"One unit sold",note:"Pause the call and watch for a restock."},
+  photo:{id:"img-92",clock:"Fri 09:39",t:4339,label:"Restock verified",note:"Shelf photo confirmed. Close the case."},
+  empty:{id:"msg-96",clock:"Fri 09:40",t:4340,label:"New stockout",note:"Empty shelf confirmed. Keep one call."}
+};
+function replay(keys) {
+  const seen=new Set(),history=[];
+  let latest=null,units=0;
+  for(const key of keys){
+    const item=events[key], duplicate=seen.has(item.id), stale=latest && item.t<latest.t;
+    if(!duplicate){
+      seen.add(item.id);
+      if(key==="sale")units++;
+      if(!stale)latest=item;
+    }
+    const note=duplicate?"Event ID already processed. No change.":stale?"Older than the current evidence. "+(key==="sale"?"Sale counted once.":"Decision unchanged."):item.note;
+    history.unshift({item,note,status:duplicate?"Duplicate":stale?"Late arrival":"Applied"});
+  }
+  return {history,units,key:Object.keys(events).find(k=>events[k]===latest),size:seen.size};
+}
+const states={
+  promise:["Call scheduled","Check back at 10:00","The manager promised a reorder on Tuesday. No sale or shelf confirmation has arrived since then.",""],
+  late:["Call scheduled","Keep the 10:00 call","Yesterday’s inventory count was zero. Ask whether the delivery arrived. The existing call covers both alerts.",""],
+  sale:["Call paused","Hold the 10:00 call","A new sale broke the 11-day silence. One scan could be the last jar, so keep the case open until the shelf is verified.","wait"],
+  photo:["Case closed","Cancel the follow-up","A verified photo shows stock on the shelf. A delayed alert from yesterday cannot reopen this case.","safe"],
+  empty:["Call scheduled","Check back at 10:00","The manager just confirmed the shelf is empty. This is the latest observation. Ask about the next delivery.",""]
+};
+</script>
+<script>
+const el=id=>document.getElementById(id);
+let keys;
+function render(){
+ const {history,units,key,size}=replay(keys),[badge,title,why,color]=states[key];
+ el("state").textContent=badge;el("state").className="badge "+color;el("title").textContent=title;el("why").textContent=why;
+ const daily=[4,6,5,4,7,5,3,6,5,4,...Array(10).fill(0),units];
+ el("age").textContent=units?"1 sale today":"11 days without a scan";el("age").className=units?"green":"";
+ el("bars").setAttribute("aria-label","Units sold over 21 days, oldest first: "+daily.join(", "));
+ el("bars").innerHTML=daily.map((v,i)=>'<div title="'+(i===20?'Today':(20-i)+' days ago')+' · '+v+' sold" class="bar '+(!v?'zero':i===20?'new':'')+'" style="height:'+v*13+'%">'+(i===20&&v?'<span>1</span>':'')+'</div>').join('');
+ el("count").textContent=size+" unique events · "+(history.length-size)+(history.length-size===1?" duplicate":" duplicates");
+ el("loglist").innerHTML=history.map(({item,note,status})=>'<div class="line"><span class="mono muted">'+item.clock+'</span><strong>'+item.label+'</strong><span class="muted">'+note+'</span><b class="'+(status==="Applied"?"":"held")+'">'+status+'</b></div>').join('');
+ el("loglist").scrollTop=0;
+ const last=history[0];
+ el("notice").textContent=keys.length<3?"Every event can be replayed. The same scan counts once, even if the feed delivers it twice.":last.status+" · "+last.item.id+" — "+last.note;
+}
+function reset(){keys=["gap","promise"];render()}
+document.querySelectorAll("[data-evt]").forEach(btn=>btn.onclick=()=>{keys.push(btn.dataset.evt);render()});
+el("reset").onclick=reset;reset();
+</script></body></html>

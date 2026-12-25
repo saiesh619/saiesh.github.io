@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Citepath · A citation reader by Saiesh Prabhu</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f7f4ed;--white:#fffefa;--plum:#342138;--muted:#706571;--rule:#dfd8cf;--serif:Georgia,'Times New Roman',serif;--green:#145643}
+body{margin:0;color:var(--plum);background:var(--paper);font:15px/1.52 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+main,header,footer{width:min(1110px,92%);margin:auto}
+button,select,textarea{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}
+button{border:0;background:transparent;padding:0}
+button:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #8950a0;outline-offset:3px}
+header,.brand,.bar,.chooser,.paneltop,.legend,.nav,.counts,footer,.badge,.line,.editorbar{display:flex;align-items:center}
+.bar,.paneltop,header,footer,.editorbar,.line{justify-content:space-between;gap:12px}
+header{height:72px;border-bottom:1px solid var(--rule)}
+.brand{font:600 28px var(--serif);letter-spacing:-1px;gap:9px}
+.by{font-size:13px;color:var(--muted)}
+.by b{font-weight:600;color:var(--plum)}
+.bar{padding:33px 0 26px;align-items:flex-end}
+h1,h2,p,h3{margin:0}
+h1{font:normal clamp(36px,4.2vw,52px)/1.08 var(--serif);letter-spacing:-1.9px}
+h1 i{color:#744671}
+.sub{margin-top:9px;color:var(--muted);font-size:15px}
+.chooser{gap:9px;flex-shrink:0;margin-bottom:3px}
+select,.secondary,.primary{border:1px solid #cfc6c6;border-radius:7px;padding:9px 13px;background:var(--white);font-size:14px;font-weight:550}
+select{height:42px;padding-right:25px}
+.primary{background:var(--plum);border-color:var(--plum);color:white}
+.primary:hover{background:#57355c}
+.secondary:hover,.plain:hover,summary:hover,select:hover{background:#f1eaf1}
+.plain{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:5px;font-size:14px;font-weight:600;padding:6px}
+svg{display:block;flex-shrink:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:18px;align-items:start}
+.reader,.inspect,details{border:1px solid var(--rule);border-radius:13px;background:var(--white);overflow:hidden}
+.paneltop{padding:16px 23px;border-bottom:1px solid var(--rule)}
+.tag{font:650 11px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;letter-spacing:1.42px;text-transform:uppercase}
+#reading,textarea{font:normal clamp(21px,2.15vw,27px)/1.82 var(--serif);letter-spacing:-.35px;white-space:pre-wrap;overflow-wrap:anywhere}
+#reading{padding:25px 28px 30px;min-height:245px}
+.match{--fg:#12513c;--bg:#e1f1e6;--mark:#60977f}
+.review{--fg:#764603;--bg:#fceac3;--mark:#ba862e}
+.missing{--fg:#943b38;--bg:#fbe4de;--mark:#c07267}
+.ref{cursor:pointer;background:var(--bg);color:var(--fg);box-decoration-break:clone;-webkit-box-decoration-break:clone;border-bottom:1px solid var(--mark);padding:2px 1px;border-radius:3px}
+.ref:hover{outline:1px solid var(--mark);outline-offset:1px}
+.ref[aria-pressed=true]{box-shadow:0 0 0 2px var(--fg);border-bottom-color:transparent}
+.ref:focus-visible{outline:3px solid #86528a;outline-offset:3px}
+.legend{padding:16px 23px;border-top:1px solid var(--rule);flex-wrap:wrap;gap:10px 20px}
+.badge{gap:6px;color:var(--fg);font-size:13px;font-weight:600}
+.badge:before{content:'';width:8px;height:8px;background:var(--fg);border-radius:50%}
+.track{padding:19px 23px 21px;background:#faf8f3;border-top:1px solid var(--rule)}
+.track .tag{color:var(--muted)}
+#trail{display:flex;align-items:center;overflow:auto;gap:5px;padding:8px 3px 5px;margin-top:6px}
+.step{background:var(--bg);color:var(--fg);padding:7px 12px;font-weight:600;font-size:13px;border-radius:5px;white-space:nowrap}
+.step[aria-pressed=true]{box-shadow:0 0 0 2px var(--fg)}
+.step:hover{filter:brightness(.94)}
+.dash{width:11px;min-width:7px;height:1px;background:#bdb0be}
+.inspect .paneltop{background:var(--plum);color:white;border-bottom:0}
+.nav{gap:7px}
+.nav button{padding:7px;border:1px solid #ffffff50;border-radius:6px}
+.nav button:hover{background:#ffffff25}
+#detail{padding:20px 23px 23px}
+#detail .badge{background:var(--bg);width:max-content;padding:3px 10px;border-radius:30px}
+h2{font:normal 25px/1.25 var(--serif);letter-spacing:-.55px;overflow-wrap:anywhere;margin:12px 0 7px}
+.reason,.small,footer{color:var(--muted);font-size:14px}
+.opinion{border-top:1px solid var(--rule);margin-top:16px;padding-top:14px}
+.opinion strong{font:600 18px var(--serif)}
+.opinion small{color:var(--muted)}
+.opinion p{font:15px/1.65 var(--serif);margin-top:4px}
+.opinion .primary{margin-top:12px;font-size:13px;text-align:left}
+.note{background:var(--green);color:#fff;padding:11px 16px;font-size:14px}
+.note button{color:white;text-decoration:underline;float:right;padding-left:8px}
+#editor{padding:18px}
+textarea{resize:vertical;width:100%;height:245px;border:1px solid #c3b4c1;border-radius:7px;padding:10px 13px;font-size:21px;line-height:1.6;display:block;background:var(--white)}
+.editorbar{margin-top:12px}
+#editor .small{margin-top:12px}
+details{margin:18px auto 0;background:transparent}
+summary{padding:16px 22px;font-weight:600;font-size:14px}
+#index{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;padding:0 22px 20px}
+#index .opinion{margin:0;padding:14px 0}
+#detail .secondary{margin-top:13px}
+footer{padding:21px 0 32px;font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:890px){
+ .bar{align-items:start;flex-direction:column;gap:17px;padding:24px 0 15px}
+ .grid{grid-template-columns:1.12fr 1fr;gap:12px}
+ .paneltop,.legend{padding:13px 16px}
+ #detail,.track{padding:15px 16px}
+ #reading{padding:18px 19px;min-height:0}
+ .legend{gap:8px 13px}
+}
+@media(max-width:680px){
+ .grid,#index{grid-template-columns:1fr}
+ header{height:58px}.brand{font-size:24px}.by{font-size:12px}
+ .bar{padding:17px 0 10px;gap:13px}
+ .sub{font-size:14px;line-height:1.45;margin-top:6px}
+ h1{font-size:clamp(30px,8.7vw,38px);letter-spacing:-1.4px}
+ .chooser{justify-content:space-between;width:100%}
+ select{flex:1;min-width:0;padding-right:6px}
+ .track{display:none}
+ .paneltop{padding:9px 15px}
+ .legend{padding:13px 15px}
+ .badge{font-size:12px}
+ #reading{font-size:21px;line-height:1.8;padding:15px 16px 19px}
+ h2{font-size:23px}
+ footer{align-items:start;flex-direction:column;gap:5px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="30" height="33" viewBox="0 0 30 33" aria-hidden="true"><path fill="#342138" d="M1 4h12l2 3 2-3h12v25H17l-2 2-2-2H1z"/><path d="M5 8h5q5 0 5 5v13m0-13q0-5 5-5h5M5 13h6m-6 5h6m8-5h6m-6 5h6" fill="none" stroke="#f8f5ef" stroke-width="1.5"/></svg>Citepath</div>
+<div class="by">By <b>Saiesh Prabhu</b></div>
+</header>
+<main>
+<div class="bar">
+<div><h1>What does <i>Id.</i> refer to?</h1><p class="sub">Select a highlighted citation to trace its source in four fictional opinions.</p></div>
+<div class="chooser"><select aria-label="Sample passage" id="preset"></select><button class="plain" id="reset"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8a7 7 0 1 1 .6 6M3 2v6h6"/></svg> Reset</button></div>
+</div>
+<div class="grid">
+<section class="reader" aria-label="Passage">
+<div class="paneltop"><span class="tag">Sample passage</span><button id="edit" class="plain"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13 14 2l4 4L7 17l-5 1zM11 5l4 4"/></svg>Edit passage</button></div>
+<div id="note" class="note" hidden aria-live="polite"></div>
+<div id="editor" hidden>
+<textarea id="draft" aria-label="Editable passage" maxlength="4000" spellcheck="false"></textarea>
+<div class="editorbar"><button id="cancel" class="plain">Cancel</button><button class="primary" id="run">Run analysis →</button></div>
+<p class="small">Try 12 Fict. 3d 101, 118 or 4 Sim. 2d 20. The parser also recognizes <i>supra</i>, <i>Id.</i> and page ranges. Up to 4,000 characters.</p>
+</div>
+<div id="view">
+<div id="reading"></div>
+<div class="legend" id="legend"></div>
+<div class="track" id="track"><div class="tag">Citation order</div><div id="trail"></div></div>
+</div>
+</section>
+<section class="inspect" aria-label="Citation details">
+<div class="paneltop"><span id="number" class="tag"></span><div class="nav" id="nav"><button id="prev" aria-label="Previous citation"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m10 2-6 6 6 6"/></svg></button><button id="next" aria-label="Next citation"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 2 6 6-6 6"/></svg></button></div></div>
+<div id="detail" aria-live="polite"></div>
+</section>
+</div>
+<details><summary>Browse all four fictional opinions</summary><div id="index"></div></details>
+</main>
+<footer><span>Only the sample reporters Fict. 3d and Sim. 2d are indexed.</span><span>Runs locally in your browser.</span></footer>
+<script>
+/* Fictional citation workbench. Narrow grammar, no dependencies or network. */
+(() => {
+  "use strict";
+  const cases = [
+    {id:"R-101",name:"Reed v. Northport", year:2019, cites:[
+      {volume:12,reporter:"Fict. 3d",first:101,last:126},
+      {volume:4,reporter:"Sim. 2d",first:20,last:45}
+    ]},
+    {id:"R-130",name:"Reed v. Northpoint", year:2021, cites:[
+      {volume:12,reporter:"Fict. 3d",first:130,last:156},
+      {volume:4,reporter:"Sim. 2d",first:47,last:73}
+    ]},
+    {id:"H-210",name:"Hale v. Norwood", year:2022, cites:[
+      {volume:13,reporter:"Fict. 3d",first:210,last:238},
+      {volume:5,reporter:"Sim. 2d",first:88,last:116}
+    ]},
+    {id:"P-301",name:"Park v. Ridley", year:2024, cites:[
+      {volume:13,reporter:"Fict. 3d",first:301,last:324},
+      {volume:5,reporter:"Sim. 2d",first:160,last:183}
+    ]}
+  ];
+  const examples = [
+    {name:"Mixed references",text:"See Reed v. Northport, 12 Fict. 3d 101, 118 (2019). Id. at 119. Compare Reed, supra, at 118. Id. at 120. See also 9 Fict. 3d 404."},
+    {name:"Parallel reporters",text:"Reed v. Northport, 12 Fict. 3d 101, 116 (2019). The same opinion appears at 4 Sim. 2d 20, 35. Id. at 36."},
+    {name:"Similar names",text:"Reed v. Northpoint, 12 Fict. 3d 130, 141 (2021). Compare Reed v. Northport, 12 Fict. 3d 130, 141. See Reed, supra."},
+    {name:"Page boundaries",text:"See 12 Fict. 3d 101, 120–126. Compare 12 Fict. 3d 101, 120–127. Id. at 121. See also 12 Fict. 3d 118."},
+    {name:"Broken Id. chain",text:"Id. at 210. See 13 Fict. 3d 210, 217. Id. at 218. Compare 13 Fict. 3d 999. Id. at 219. Hale, supra, at 220."},
+    {name:"Short citations",text:"Reed, 12 Fict. 3d at 141. Reed, at 141. Northpoint, supra, at 141. Compare Park, 13 Fict. 3d at 310."}
+  ];
+  // Match complete tokens, preserving UTF-16 offsets for String.slice in the UI.
+  const word = "[A-Za-z][A-Za-z'’-]{0,49}";
+  const page = String.raw`\d{1,6}(?:\s*[-–—]\s*\d{1,6})?(?!\d)`;
+  const named = String.raw`${word}(?:\s+v\.?\s+${word})?`;
+  const full = String.raw`(?:(?<title>${named})\s*,\s*)?(?<volume>\d{1,5})\s+(?<reporter>(?:Fict|Sim)\.?\s*(?:2d|3d))\s+(?:(?<loc>at)\s+(?<shortPin>${page})|(?<first>\d{1,6})(?!\d)(?:(?:\s*,\s*(?:at\s+)?|\s+at\s+)(?<pin>${page}))?)(?:\s*\((?<year>\d{4})\))?`;
+  const short = String.raw`(?<party>Reed|Northport|Northpoint|Hale|Norwood|Park|Ridley|[A-Za-z]+(?=\s*,?\s+supra\b))(?:(?:\s*,\s*|\s+)supra\b(?:\s*,?\s*at\s+(?<supraPin>${page}))?|(?:\s*,\s*|\s+)at\s+(?<partyPin>${page})(?!\s+(?:Fict|Sim)\.?))`;
+  const ibid = String.raw`(?<ibid>Id\.)(?:\s*,?\s*at\s+(?<idPin>${page}))?`;
+  const token = String.raw`\b(?:${ibid}|${full}|${short})`;
+  const norm = s => s.toLowerCase().replace(/[\s.]/g,"");
+  const sameName = (c,name) => !name || [c.name,...c.name.split(" v. ")].some(n=>norm(n)===norm(name));
+  function pages(input) {
+    if(!input) return null;
+    const [a,b] = input.split(/\s*[-–—]\s*/);
+    const lo=Number(a);
+    let hi=b ? Number(b) : lo;
+    // An abbreviated end page such as 118–21 means 121.
+    if(b && b.length<a.length) {
+      const step = 10**b.length;
+      hi+=Math.floor(lo/step)*step;
+      if(hi<lo) hi+=step;
+    }
+    return {lo,hi,value:b ? lo+"–"+hi : String(lo)};
+  }
+  const inside = (cite,p) => !p || (p.lo>=cite.first && p.hi<=cite.last && p.hi>=p.lo);
+  function analyze(text) {
+    if(typeof text!=="string") return [];
+    const results=[];
+    let previous=null;
+    for (const m of text.matchAll(new RegExp(token,"gi"))) {
+      const g=m.groups;
+      let p=pages(g.idPin || g.pin || g.shortPin || g.supraPin || g.partyPin);
+      const record={raw:m[0],start:m.index,end:m.index+m[0].length};
+      function emit(status,reason,options=[],cite=null) {
+        const ok=status==="match";
+        const ids=[...new Set(options.map(c=>c.id))];
+        results.push({...record,status,reason,caseId:ok?ids[0]:null,candidates:ids,pin:p?.value ?? null});
+        previous=ok ? {opinion:options[0],cite,p} : null;
+      }
+      let opinion,cite,reason;
+      if (g.ibid) {
+        if(!previous) {
+          emit("review",results.length ? "The previous citation was unresolved. Id. cannot skip it." : "Id. has no earlier citation in this passage.");
+          continue;
+        }
+        ({opinion,cite}=previous);
+        if(!p) p=previous.p;
+        reason="Id. refers to the immediately preceding match.";
+      } else if(g.party) {
+        const options=cases.filter(c=>sameName(c,g.party));
+        if(!options.length) {emit("missing","No case in this sample has that name.");continue;}
+        if(options.length>1) {emit("review","Two opinions share that party name. Add the other party or the reporter.",options);continue;}
+        opinion=options[0];
+        // A name alone gives no reporter. Do not guess between parallel editions.
+        const possible=opinion.cites.filter(c=>inside(c,p));
+        if(p && possible.length!==1) {
+          emit("review",possible.length ? "The page occurs in both reporters. Specify the reporter." : "The page or range does not fit either reporter.",options);
+          continue;
+        }
+        cite=p?possible[0]:null;
+        reason="Only one opinion matches this name.";
+      } else {
+        const inVolume=cases.flatMap(op=>op.cites.filter(c=>c.volume===Number(g.volume) && norm(c.reporter)===norm(g.reporter)).map(c=>({op,c})));
+        const exact=inVolume.filter(({c})=>g.loc?inside(c,p):c.first===Number(g.first));
+        if(!exact.length) {
+          const nearby=inVolume.filter(({c})=>inside(c,g.loc ? {lo:p.lo,hi:p.lo}:pages(g.first)));
+          if(nearby.length) emit("review",g.loc ? "The range extends beyond this opinion or runs backwards." : "This page is inside an opinion, but it is not the first page. Check the citation.",nearby.map(o=>o.op));
+          else emit("missing",g.loc ? "No opinion covers that page in the specified volume." : "No matching reporter, volume and first page in this sample.");
+          continue;
+        }
+        const item=exact[0];
+        opinion=item.op; cite=item.c;
+        if(!sameName(opinion,g.title)) {emit("review","The case name conflicts with the reporter reference.",cases.filter(c=>c===opinion||sameName(c,g.title)));continue;}
+        if(g.year && Number(g.year)!==opinion.year) {emit("review","The citation year differs from the indexed year of "+opinion.year+".",[opinion]);continue;}
+        reason=g.loc ? "The reporter and page identify one opinion." : cite===opinion.cites[0] ? "Reporter, volume and first page match." : "The parallel reporter identifies the same opinion.";
+      }
+      if(p && !cite) {
+        const possible=opinion.cites.filter(c=>inside(c,p));
+        if(possible.length!==1) {emit("review","The page does not identify a single reporter for this opinion.",[opinion]);continue;}
+        cite=possible[0];
+      }
+      if(p && !inside(cite,p)) {
+        emit("review",p.hi<p.lo ? "The page range runs backwards." : "The pinpoint falls outside pages "+cite.first+"–"+cite.last+" in "+cite.reporter+".",[opinion]);
+        continue;
+      }
+      emit("match",reason,[opinion],cite);
+    }
+    return results;
+  }
+  globalThis.Resolver={cases,examples,analyze};
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const {cases,examples,analyze}=globalThis.Resolver;
+  const $=id=>document.getElementById(id);
+  const put=(root,tag,css,txt)=>{
+    const node=document.createElement(tag);
+    if(css)node.className=css;
+    if(txt!=null)node.textContent=txt;
+    root.append(node);
+    return node;
+  };
+  const label={match:'Matched',review:'Review',missing:'Missing'};
+  const cite=c=>c.volume+' '+c.reporter+' '+c.first;
+  const number=i=>String(i+1).padStart(2,'0');
+  let passage='', hits=[], pos=0, undo=null;
+  const count=()=>hits.filter(x=>x.status==='match').length;
+  function opinion(root,c){
+    const entry=put(root,'div','opinion');
+    const h=put(entry,'div','line');
+    put(h,'strong','',c.name);
+    put(h,'small','',c.year);
+    put(entry,'p','',c.cites.map(r=>cite(r)+'–'+r.last).join('  ·  '));
+    return entry;
+  }
+  cases.forEach(c=>opinion($('index'),c));
+  [0,4,1,2,3,5].forEach(i=>{put($('preset'),'option','',examples[i].name).value=i;});
+  function reset(){
+    passage=examples[Number($('preset').value)].text;
+    undo=null;
+    analyzeNow();
+  }
+  function analyzeNow(select){
+    $('view').hidden=false;
+    $('edit').hidden=false;
+    $('editor').hidden=true;
+    hits=analyze(passage);
+    pos=select ?? hits.findIndex(x=>x.status==='review');
+    if(select==null && Number($('preset').value)===4 && hits.length===6) pos=4;
+    if(pos<0)pos=Math.max(0,hits.findIndex(x=>x.status==='missing'));
+    pos=Math.min(pos,Math.max(0,hits.length-1));
+    const reader=$('reading'), trail=$('trail'),legend=$('legend'),note=$('note');
+    for(const node of [reader,trail,legend,note])node.replaceChildren();
+    note.hidden=!undo;
+    if(undo){
+      const restore=put(note,'button','','Undo');
+      restore.onclick=()=>{const state=undo;undo=null;passage=state.text;analyzeNow(state.pos);};
+      note.append('Analysis updated. '+undo.before+' → '+count()+' matched.');
+    }
+    let cursor=0;
+    hits.forEach((r,i)=>{
+      reader.append(passage.slice(cursor,r.start));
+      const el=put(reader,'span','ref '+r.status,r.raw);
+      el.tabIndex=0; el.setAttribute('role','button');
+      el.setAttribute('aria-label',r.raw+' · '+label[r.status]);
+      el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click();}};
+      if(i)put(trail,'span','dash');
+      const step=put(trail,'button','step '+r.status,number(i)+' '+(/^Id\./i.test(r.raw)?'Id.':r.caseId||label[r.status]));
+      step.title=r.raw;
+      el.onclick=step.onclick=()=>inspect(i);
+      cursor=r.end;
+    });
+    reader.append(passage.slice(cursor));
+    if(!passage.trim())put(reader,'p','small','The passage is empty. Select Edit passage to add a citation.');
+    Object.entries(label).forEach(([k,v])=>put(legend,'span','badge '+k,hits.filter(r=>r.status===k).length+' '+v.toLowerCase()));
+    $('track').hidden=!hits.length;
+    inspect(pos);
+  }
+  function replaceWith(value){
+    const r=hits[pos];
+    undo={text:passage,pos,before:count()};
+    passage=passage.slice(0,r.start)+value+passage.slice(r.end);
+    analyzeNow(pos);
+  }
+  function edit(focusHit=false){
+    $('view').hidden=true;
+    $('note').hidden=true;
+    $('edit').hidden=true;
+    $('editor').hidden=false;
+    $('draft').value=passage;
+    $('draft').focus();
+    if(focusHit && hits[pos]) $('draft').setSelectionRange(hits[pos].start,hits[pos].end);
+    $('detail').replaceChildren();$('number').textContent='Editing guide'; $('nav').hidden=true;
+    put($('detail'),'h2','','See how context changes a match');
+    put($('detail'),'p','reason','Replace a full reference with Reed, supra. Then run the analysis to see what happens to the next Id. citation.');
+    opinion($('detail'),cases[0]);opinion($('detail'),cases[1]);
+  }
+  function inspect(index){
+    pos=index;
+    const r=hits[pos], panel=$('detail');
+    panel.replaceChildren();
+    $('nav').hidden=hits.length<2;
+    if(!r){
+      $('number').textContent='Citation details';
+      put(panel,'h2','','No recognized citations');
+      put(panel,'p','reason','Try a sample reference such as 12 Fict. 3d 101, 118. This reader only checks the fictional citation formats shown here.');
+      put(panel,'button','secondary','Edit passage').onclick=()=>edit();
+      return;
+    }
+    $('number').textContent='Citation '+number(pos)+' of '+number(hits.length-1);
+    ['.step','.ref'].forEach(cls=>document.querySelectorAll(cls).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===pos))));
+    const step=$('trail').children[2*pos];
+    if(step) $('trail').scrollLeft=step.offsetLeft-$('trail').offsetLeft-18;
+    put(panel,'div','badge '+r.status,label[r.status]);
+    put(panel,'h2','',r.raw);
+    put(panel,'p','reason',r.reason);
+    if(/^Id\./i.test(r.raw) && pos>0){
+      put(panel,'button','secondary','← Inspect citation '+number(pos-1)).onclick=()=>inspect(pos-1);
+    }
+    let suggestions=0;
+    for(const id of r.candidates){
+      const c=cases.find(o=>o.id===id);
+      const block=opinion(panel,c);
+      if(r.status==='match')continue;
+      const pages=r.pin?r.pin.split('–').map(Number):[];
+      const possible=c.cites.find(ref=>!pages.length || (pages.every(p=>ref.first<=p && p<=ref.last) && pages[0]<=pages.at(-1)));
+      if(!possible){
+        put(block,'div','small','Page '+r.pin+' falls outside this record.');
+        continue;
+      }
+      if(r.reason.startsWith('This page is inside'))continue;
+      const proposed=cite(possible)+(r.pin?', '+r.pin:'');
+      put(block,'button','primary','Use '+proposed+' & rerun').onclick=()=>replaceWith(proposed);
+      suggestions++;
+    }
+    if(!suggestions && r.status!=='match'){
+      put(panel,'button','secondary','Edit this citation').onclick=()=>edit(true);
+    }
+  }
+  $('prev').onclick=()=>inspect((pos+hits.length-1)%hits.length);
+  $('next').onclick=()=>inspect((pos+1)%hits.length);
+  $('reset').onclick=$('preset').onchange=reset;
+  $('edit').onclick=()=>edit();
+  $('cancel').onclick=()=>analyzeNow(pos);
+  $('run').onclick=()=>{
+    if($('draft').value!==passage)undo={text:passage,pos,before:count()};
+    passage=$('draft').value;
+    analyzeNow();
+  };
+  $('draft').onkeydown=e=>{
+    if(e.key==='Escape')$('cancel').click();
+    if(e.key==='Enter' && (e.metaKey||e.ctrlKey))$('run').click();
+  };
+  reset();
+})();
+</script>
+</body>
+</html>

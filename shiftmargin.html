@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111415">
+<title>Shift Margin · Line 04</title>
+<style>
+:root{color-scheme:dark;--bg:#101314;--panel:#191d1e;--edge:#343a3a;--ink:#f2f4ed;--sub:#adb7b3;--lime:#c5f67b;--gold:#ffc26e;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.48 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:1px solid var(--edge);border-radius:9px;background:#202526;padding:9px 14px;font-size:14px;font-weight:600;transition:background .18s}
+button:hover{background:#303838}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+.wrap{width:min(1140px,92%);margin:auto}
+nav{border-bottom:1px solid #2a3030}
+nav .wrap,.row,.mark,.meta,.tag,footer{display:flex;align-items:center;gap:12px}
+nav .wrap,.row,footer{justify-content:space-between}
+nav .wrap{min-height:73px}
+.mark{gap:10px;font-size:20px;font-weight:675;letter-spacing:-.7px}
+.mark svg{color:var(--lime)}
+.meta{font-size:13px;color:var(--sub);gap:22px}
+.tag{border:1px solid var(--edge);border-radius:30px;padding:5px 11px;gap:7px;font-size:12px;color:#d6ded8}
+.tag:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+header{padding:32px 0 24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,3vw,34px);line-height:1.21;font-weight:600;letter-spacing:-1.2px}
+h2{font-size:18px;font-weight:620;letter-spacing:-.42px}
+h3,.small{font-weight:500;font-size:13px;line-height:1.45;color:var(--sub)}
+.kicker{color:var(--sub);font:12px/1.6 var(--mono);text-transform:uppercase;letter-spacing:1px;margin-bottom:7px}
+.kicker b{color:var(--lime);font-weight:500}
+.stats{display:grid;grid-template-columns:1.18fr 1fr 1fr;border:1px solid var(--edge);border-radius:15px;background:var(--panel);padding:22px 0}
+.stat{padding:0 26px;min-width:0}
+.stat+.stat{border-left:1px solid var(--edge)}
+.amount{font-size:clamp(33px,3.5vw,46px);font-weight:540;letter-spacing:-1.7px;display:block;line-height:1.25;margin:3px 0 4px}
+.amount span{font-size:20px;letter-spacing:-.5px;color:var(--sub)}
+.good{color:var(--lime)}
+.warn{color:var(--gold)}
+.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(335px,1fr);gap:16px;margin:16px 0;align-items:stretch}
+.card{border:1px solid var(--edge);border-radius:15px;background:var(--panel);padding:23px 25px;min-width:0}
+.chart{display:flex;flex-direction:column}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--sub);flex-wrap:wrap}
+.key{display:flex;align-items:center;gap:6px}
+.key i{display:inline-block;width:10px;height:10px;background:#84918d;border-radius:2px}
+.key i.focus{background:rgba(255,194,110,.12);border:1px dashed var(--gold)}
+.key i.done{background:var(--lime)}
+.figure{display:flex;align-items:center;flex:auto;padding:14px 0 8px}
+#plot{width:100%;display:block}
+#plot text{font-family:var(--mono);font-size:12px}
+.note{line-height:1.45;color:#ccd2cd;border-top:1px solid var(--edge);padding-top:15px;font-size:14px}
+.note b{font-weight:600}
+.chip{font:12px var(--mono);color:var(--gold);background:#30291f;padding:6px 9px;border-radius:6px}
+.chip.done{background:#24301d;color:var(--lime)}
+#eventText{font-size:14px;line-height:1.48;color:#c1c9c6;margin:10px 0 15px;min-height:3em}
+.reading{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#111516;border:1px solid #2a3030;border-radius:10px;justify-content:space-between}
+.reading strong{display:block;font-size:19px;margin-top:2px;letter-spacing:-.4px;font-weight:550}
+.reading svg{color:var(--sub)}
+.primary{display:flex;width:100%;min-height:46px;background:var(--lime);color:#161c11;border:0;margin:15px 0 10px;font-weight:675}
+.primary:hover{background:#d7ff9e}
+.primary.replay{background:#2b3229;color:var(--lime);border:1px solid #475939}
+.primary.replay:hover{background:#394637}
+.source{font:12px/1.5 var(--mono);color:var(--sub);text-align:center}
+#feedback{font-size:13px;color:var(--lime);text-align:center}
+.price{margin-top:17px;border-top:1px solid var(--edge);padding-top:16px;flex-wrap:wrap}
+.price label{font-size:14px;font-weight:550}
+.price label small{display:block;font-size:12px;font-weight:400;color:var(--sub)}
+.pricebox{border:1px solid #46504d;background:#0f1314;border-radius:8px;padding:7px 9px 7px 12px;color:var(--sub);font-size:15px}
+input{border:0;color:var(--ink);width:88px;font:15px var(--mono);background:transparent;margin-left:5px;text-align:right}
+#err{margin-top:6px;font-size:13px}
+.audit{padding-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:14px;color:#dce2dd;margin:16px 0 8px}
+td,th{padding:11px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid #313736}
+th{font-size:12px;color:var(--sub);font-weight:500}
+td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}
+td:first-child{font:13px var(--mono)}
+td:nth-child(2){color:var(--sub);font-size:13px}
+tr:last-child td{border:0}
+tr.hot{background:#2a261f}
+tr.hot td:nth-child(2),tr.hot td:nth-child(4){color:var(--gold)}
+tr.updated{background:#202c1f}
+tr.updated td:nth-child(2),tr.updated td:nth-child(4){color:var(--lime)}
+details{padding:18px 0 14px;border-top:1px solid var(--edge);font-size:14px;line-height:1.65;color:var(--sub)}
+summary{cursor:pointer;color:var(--ink);font-weight:550}
+details p{max-width:88ch;padding-top:10px}
+details strong{color:var(--ink);font-weight:550}
+code{color:#d9e9cf;font:13px var(--mono);overflow-wrap:anywhere}
+footer{font-size:12px;color:var(--sub);padding:21px 0 30px}
+@media(max-width:960px){.card{padding:19px}.stat{padding:0 17px}.chart>.row{align-items:flex-start;flex-direction:column;gap:7px}.chart .figure{padding:5px 0}.grid{grid-template-columns:minmax(0,1.55fr) minmax(305px,1fr)}td,th{padding:10px 6px}}
+@media(max-width:760px){
+.wrap{width:93%}nav .wrap{min-height:62px}.meta>span:last-child{display:none}.mark{font-size:18px}
+header{padding:21px 0 16px}.kicker{font-size:11px;letter-spacing:.3px}header button{padding:8px 11px;font-size:13px}
+.stats{grid-template-columns:1fr 1fr;row-gap:12px;padding:15px 0}
+.stat:first-child{grid-column:1/-1;padding-bottom:12px;border-bottom:1px solid var(--edge);display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px}
+.stat:first-child .amount{grid-row:1/3;grid-column:2;font-size:34px}
+.stat:nth-child(2){border:0}.stat{padding:0 15px}.amount{font-size:27px;letter-spacing:-1px}.amount span{font-size:16px}.small,h3{font-size:12px}
+.grid{grid-template-columns:1fr;gap:12px;margin:12px 0}.card{padding:16px}.figure{margin:6px 0}.chart>.row{flex-direction:row;flex-wrap:wrap;align-items:center}.note{font-size:13px;padding-top:10px}.legend{gap:10px}
+#eventText{min-height:0;margin:8px 0 12px}
+table{font-size:13px}td,th{padding:10px 3px}td:nth-child(2),th:nth-child(2){display:none}
+.audit>.row{align-items:flex-start;flex-direction:column;gap:3px}
+footer{flex-wrap:wrap;gap:6px}
+}
+@media(max-width:510px){th:nth-child(5),td:nth-child(5){display:none}.stat:first-child .amount{font-size:29px}td:first-child{font-size:12px}.audit{padding:14px 12px}.tag{font-size:11px}h2{font-size:17px}header .kicker{max-width:240px}.mark{gap:6px}.mark svg{width:24px}.stat:first-child{grid-template-columns:minmax(0,1fr) auto}.stat:first-child .small{font-size:11px}.reading strong{font-size:17px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<div class="mark"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 32 32" fill="none"><rect x="1" y="1" width="30" height="30" rx="8" fill="currentColor"/><path d="M5 20h6l4-11 4 14 3-8h5" stroke="#151a13" stroke-width="2.8" stroke-linejoin="round"/></svg>Shift Margin</div>
+<div class="meta"><span class="tag">Synthetic data</span><span>By Saiesh Prabhu</span></div>
+</div></nav>
+<main class="wrap">
+<header class="row"><div><div class="kicker"><b>Line 04</b> &nbsp;/&nbsp; 14:00 – 15:00 UTC</div><h1>Hourly contribution margin</h1></div>
+<button id="reset" type="button"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 7a6 6 0 1 1 1 5M2 2v5h5"/></svg>Reset</button></header>
+<section class="stats" aria-label="Hourly results">
+<div class="stat" aria-live="polite" aria-atomic="true"><h3 id="marginLabel">Estimated margin</h3><strong class="amount good" id="margin">+$96.00</strong><div class="small" id="delta">5 of 6 readings received</div></div>
+<div class="stat"><h3>Power cost</h3><strong class="amount" id="cost">$1,104.00</strong><div class="small" id="volume">9.20 MWh × $120.00</div></div>
+<div class="stat"><h3>Before power</h3><strong class="amount">$1,200.00</strong><div class="small">100 units × $12.00</div></div>
+</section>
+<div class="grid">
+<section class="card chart">
+<div class="row"><h2>Mean power <span class="small">/ MW</span></h2>
+<div class="legend"><span class="key"><i></i>Measured</span><span class="key"><i class="focus" id="swatch"></i><span id="legend">Estimated</span></span></div></div>
+<div class="figure"><svg id="plot" role="img" aria-label="Mean power by ten-minute interval"></svg></div>
+<p class="note" id="explain"></p>
+</section>
+<section class="card">
+<div class="row"><h2>Late telemetry</h2><span class="chip" id="status">Pending</span></div>
+<p id="eventText">The 14:40 reading arrived at 15:06 UTC. Replace the estimate and check the hour again.</p>
+<div class="reading"><div><div class="small">Estimate</div><strong class="warn">9.0 MW</strong></div>
+<svg width="33" height="16" viewBox="0 0 33 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 8h30m-7-6 7 6-7 6"/></svg>
+<div><div class="small">Meter value</div><strong>18.0 MW</strong></div></div>
+<button type="button" class="primary" id="apply">Apply late reading</button>
+<div class="source" id="source">EV-0440 · Meter P-04 · 14:40 UTC</div>
+<div id="feedback" role="status"></div>
+<div class="row price"><label for="price">Energy price<small>USD per MWh</small></label>
+<div class="pricebox">$<input id="price" type="number" inputmode="decimal" min="0" max="999" step="0.01" value="120" aria-describedby="err"></div></div>
+<div id="err" class="warn" hidden>Enter $0–$999 with up to two decimals. Results hold at the last valid price.</div>
+</section></div>
+<section class="card audit">
+<div class="row"><h2>Interval ledger</h2><span class="small">10-minute intervals · Start times in UTC</span></div>
+<table aria-label="Production and power costs by interval"><thead><tr><th>Start</th><th>Source</th><th>Units</th><th>MW</th><th>MWh</th><th>Power cost</th><th>Margin</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<details open><summary>Calculation &amp; source details</summary>
+<p><strong>Contribution margin</strong> = units × ($50 selling price − $38 other variable cost) − power cost. Each interval uses its mean MW × 10/60 hours × the selected $/MWh, rounded to cents. The hourly result sums the six intervals. Fixed costs are excluded.</p>
+<p><strong>Inputs.</strong> Production counter <code>C-04</code> supplies unit counts. Meter <code>P-04</code> reports mean power per interval. At 15:00 UTC the 14:40–14:50 reading was missing. Its temporary value came from 14:30, the preceding interval. All inputs are simulated.</p>
+<p><strong>Correction.</strong> At 15:06 UTC, event <code>EV-0440</code> arrives for 14:40. Applying it replaces that interval’s power and adjusts the hourly totals by the difference. Replaying the same event ID leaves the ledger unchanged. A price change reprices every interval. Reset restores the initial scenario.</p>
+</details>
+</section>
+<footer><span>Shift Margin · By Saiesh Prabhu</span><span>Local simulation · No live plant data</span></footer>
+</main>
+<script>
+'use strict';
+const times=['14:00','14:10','14:20','14:30','14:40','14:50'];
+const units=[14,16,17,18,18,17],meter=[84,96,102,90,null,90]; // Tenths of MW
+const event={id:'EV-0440',index:4,decimw:180};
+function calc(i,decimw,rate){
+  const cost=Math.round(decimw*rate/60);
+  return {decimw,cost,margin:units[i]*1200-cost};
+}
+function reprice(state,rate){
+  state.rate=rate;
+  state.rows=state.rows.map((v,i)=>calc(i,v.decimw,rate));
+  state.cost=state.rows.reduce((sum,v)=>sum+v.cost,0);
+  state.margin=state.rows.reduce((sum,v)=>sum+v.margin,0);
+  state.power=state.rows.reduce((sum,v)=>sum+v.decimw,0);
+}
+function initial(){
+  const state={seen:new Set(),rows:meter.map((v,i)=>({decimw:v??meter[i-1]})),replays:0};
+  reprice(state,12000);
+  return state;
+}
+function applyReading(state,e){
+  if(state.seen.has(e.id)){state.replays++;return false}
+  const i=e.index,old=state.rows[i],fresh=calc(i,e.decimw,state.rate);
+  state.rows[i]=fresh;
+  state.cost+=fresh.cost-old.cost;
+  state.margin+=fresh.margin-old.margin;
+  state.power+=fresh.decimw-old.decimw;
+  state.seen.add(e.id);
+  return true;
+}
+let state=initial();
+const el=id=>document.getElementById(id);
+const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+const money=n=>usd.format(n/100);
+const signed=n=>(n>0?'+':n<0?'−':'')+money(Math.abs(n));
+function draw(){
+ const done=state.seen.has(event.id),svg=el('plot');
+ const w=Math.max(260,Math.round(svg.parentNode.clientWidth)),h=w<500?222:258;
+ const base=h-32,top=19,left=25,step=(w-left-3)/6,bw=step*.65;
+ const y=v=>base-v*(base-top)/200;
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ svg.setAttribute('aria-label','Mean power in MW. '+state.rows.map((v,i)=>times[i]+' '+v.decimw/10+(i===4&&!done?' estimated':'')).join(', '));
+ let html='<defs><pattern id="stripe" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#ffc26e" opacity=".55" stroke-width="1.6"/></pattern></defs>';
+ for(let value=0;value<=200;value+=50){
+   html+='<line x1="'+left+'" x2="'+w+'" y1="'+y(value)+'" y2="'+y(value)+'" stroke="#363c3c"/><text x="17" y="'+(y(value)+4)+'" fill="#98a4a1" text-anchor="end">'+value/10+'</text>';
+ }
+ state.rows.forEach((v,i)=>{
+   const marked=i===4,x=left+step*(i+.5),ty=y(v.decimw),accent=done?'#c5f67b':'#ffc26e';
+   const shape='x="'+(x-bw/2)+'" y="'+ty+'" width="'+bw+'" height="'+(base-ty)+'" rx="4"';
+   html+='<rect '+shape+' fill="'+(marked?(done?accent:'#463721'):'#84918d')+'"/>';
+   if(marked&&!done)html+='<rect '+shape+' fill="url(#stripe)" stroke="'+accent+'" stroke-width="1.5" stroke-dasharray="4 3"/>';
+   if(marked&&done)html+='<line x1="'+(x-bw/2)+'" x2="'+(x+bw/2)+'" y1="'+y(90)+'" y2="'+y(90)+'" stroke="#334721" stroke-width="2" stroke-dasharray="4 3"/>';
+   html+='<text x="'+x+'" y="'+(ty-8)+'" text-anchor="middle" fill="'+(marked?accent:'#dce2de')+'">'+(v.decimw/10).toFixed(1)+'</text><text x="'+x+'" y="'+(base+22)+'" text-anchor="middle" fill="'+(marked?accent:'#adb7b3')+'" style="font-size:'+(w<355?10:12)+'px">'+times[i]+'</text>';
+ });
+ svg.innerHTML=html;
+}
+function render(){
+ const done=state.seen.has(event.id);
+ const change=calc(4,event.decimw,state.rate).margin-calc(4,meter[3],state.rate).margin;
+ el('marginLabel').textContent=done?'Corrected margin':'Estimated margin';
+ el('margin').textContent=signed(state.margin);
+ el('margin').className='amount '+(state.margin>=0?'good':'warn');
+ el('delta').textContent=done?signed(change)+' vs. estimate':'5 of 6 readings received';
+ el('cost').textContent=money(state.cost);
+ el('volume').textContent=(state.power/60).toFixed(2)+' MWh × '+money(state.rate);
+ el('legend').textContent=done?'Corrected':'Estimated';
+ el('swatch').className=done?'done':'focus';
+ el('status').textContent=done?'Applied':'Pending';
+ el('status').className='chip'+(done?' done':'');
+ el('eventText').textContent=done?'The 14:40 interval is corrected. Replay the event to test duplicate handling.':'The 14:40 reading arrived at 15:06 UTC. Replace the estimate and check the hour again.';
+ el('apply').textContent=done?'Replay same event':'Apply late reading';
+ el('apply').className='primary'+(done?' replay':'');
+ el('feedback').textContent=state.replays?'Duplicate ignored · '+state.replays+' replay'+(state.replays===1?'':'s')+' · No change':'';
+ el('source').hidden=state.replays>0;
+ el('explain').innerHTML=done?'<b class="good">14:40 corrected.</b> The meter added 1.50 MWh and '+money(-change)+' in cost. The dashed line marks the earlier estimate.':'<b class="warn">14:40 gap.</b> We carried the 14:30 value forward for ten minutes. The other five intervals have meter readings.';
+ el('rows').innerHTML=state.rows.map((v,i)=>'<tr class="'+(i===4?(done?'updated':'hot'):'')+'"><td>'+times[i]+'</td><td>'+(i!==4?'Meter P-04':done?'EV-0440 · Corrected':'14:30 · Estimated')+'</td><td>'+units[i]+'</td><td>'+(v.decimw/10).toFixed(1)+'</td><td>'+(v.decimw/60).toFixed(2)+'</td><td>'+money(v.cost)+'</td><td class="'+(v.margin<0?'warn':'')+'">'+signed(v.margin)+'</td></tr>').join('');
+ draw();
+}
+el('apply').onclick=()=>{applyReading(state,event);render()};
+el('reset').onclick=()=>{state=initial();el('price').value='120';el('price').removeAttribute('aria-invalid');el('err').hidden=true;el('apply').disabled=false;render()};
+el('price').oninput=()=>{
+ let input=el('price'),ok=input.value!==''&&input.validity.valid;
+ input.setAttribute('aria-invalid',String(!ok));el('err').hidden=ok;el('apply').disabled=!ok;
+ if(ok){reprice(state,Math.round(input.valueAsNumber*100));render()}
+};
+window.addEventListener('resize',draw);
+render();
+</script>
+</body></html>
